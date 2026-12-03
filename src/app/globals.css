@@ -1,0 +1,128 @@
+/* ===== Tailwind base (keep) ===== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Design tokens & base reset ===== */
+@layer base {
+  :root {
+    /* background gradient */
+    --bg-from: 248 250 252; /* slate-50 */
+    --bg-via:  241 245 249; /* slate-100 */
+    --bg-to:   236 253 245; /* emerald-50 */
+
+    /* surfaces & rings */
+    --card-bg: 255 255 255; /* white */
+    --ring:  15 23 42;      /* slate-900-ish for subtle ring */
+  }
+
+  html, body {
+    @apply h-full antialiased;
+  }
+
+  body {
+    @apply min-h-screen text-slate-900;
+    background-image: linear-gradient(
+      180deg,
+      rgb(var(--bg-from)) 0%,
+      rgb(var(--bg-via)) 35%,
+      rgb(var(--bg-to)) 100%
+    );
+  }
+
+  /* smooth focus defaults for all focusable controls */
+  :where(a, button, input, select, textarea):focus {
+    @apply outline-none ring-2 ring-emerald-500/60;
+  }
+}
+
+/* ===== Components (pure styling helpers; no logic) ===== */
+@layer components {
+  /* container feel (applies if you already use max-w-* + mx-auto) */
+  .container {
+    @apply max-w-6xl mx-auto px-6 py-6;
+  }
+
+  /* --- CARDS ---
+     Works for your existing utility combos AND for an optional .card class.
+     So, if your markup already has: bg-white p-4 rounded-xl shadow -> it gets upgraded automatically.
+  */
+  .card,
+  .bg-white.rounded-xl.shadow,
+  .bg-white.p-4.rounded-xl.shadow,
+  .bg-white.p-6.rounded-xl.shadow,
+  .bg-white.p-4.rounded-2xl.shadow,
+  .bg-white.p-6.rounded-2xl.shadow {
+    background: rgba(var(--card-bg), 0.85);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08); /* soft */
+    border-radius: 1rem; /* xl */
+    border: 1px solid rgba(var(--ring), 0.06);
+  }
+
+  /* section titles / headings */
+  .section-title { @apply text-lg font-semibold tracking-tight; }
+
+  /* --- BUTTONS --- (apply these classes in your markup when convenient)
+     Also style raw <button> to look modern even if classes missing.
+  */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition; }
+  .btn-primary { @apply btn bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800; }
+  .btn-secondary { @apply btn bg-slate-100 text-slate-900 hover:bg-slate-200; }
+  .btn-danger { @apply btn text-red-700 hover:bg-red-50; }
+
+  /* base button look if you didn't add classes */
+  button:not([class*="btn"]):not([class*="px-"]):not([class*="py-"]) {
+    @apply rounded-xl px-4 py-2 text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition;
+  }
+
+  /* --- INPUTS / SELECTS ---
+     Works for inputs even if you didn't add .input/.select classes.
+  */
+  .input, .select,
+  input[type="text"], input[type="number"], input[type="password"],
+  input[type="email"], input[type="search"], select, textarea {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm
+           focus:border-emerald-500 focus:ring-emerald-500;
+  }
+
+  /* compact number fields in tables */
+  td input[type="number"] {
+    @apply w-24 text-right;
+  }
+
+  /* --- TABLES ---
+     Zebra rows, tighter headers, nicer borders. Applies to any table in your pages.
+  */
+  table { @apply w-full text-sm border-collapse; }
+  thead th { @apply text-left text-slate-500 font-medium px-2 py-2; }
+  tbody td { @apply px-2 py-2 align-middle; }
+  tbody tr { @apply border-t border-slate-200; }
+  tbody tr:nth-child(even) { @apply bg-white/60; }
+  tbody tr:hover { @apply bg-emerald-50/50; }
+
+  /* table inside a card gets rounded look */
+  .card table { @apply bg-transparent; }
+  .card thead th { @apply text-slate-600; }
+
+  /* --- BADGES (tribes) ---
+     If you already render "ROMANS/TEUTONS/GAULS" text, you can wrap it in a span with these classes.
+  */
+  .badge { @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium; }
+  .badge-ROMANS { @apply badge border-red-200 bg-red-50 text-red-700; }
+  .badge-TEUTONS { @apply badge border-slate-300 bg-slate-100 text-slate-800; }
+  .badge-GAULS { @apply badge border-emerald-200 bg-emerald-50 text-emerald-700; }
+
+  /* --- STAT TILES (dashboard numbers) ---
+     Add class .stat to any small metric box.
+  */
+  .stat { @apply rounded-2xl p-4 bg-white/80 border border-slate-200 text-slate-800 shadow-sm; }
+  .stat .label { @apply text-xs uppercase tracking-wide text-slate-500; }
+  .stat .value { @apply text-2xl font-semibold; }
+}
+
+/* ===== Small responsive niceties ===== */
+@layer utilities {
+  .stack { @apply grid gap-4; }            /* quick vertical spacing */
+  .row-center { @apply flex items-center; }/* helpful flex align */
+}

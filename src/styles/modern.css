@@ -1,0 +1,134 @@
+/* ====== Base reset & tokens ====== */
+:root{
+  /* background gradient */
+  --bg-from: 248 250 252; /* slate-50 */
+  --bg-via:  241 245 249; /* slate-100 */
+  --bg-to:   236 253 245; /* emerald-50 */
+
+  /* surfaces */
+  --card: 255 255 255;     /* white */
+  --ring:  2 6 23;         /* slate-950 */
+
+  /* brand + tribes */
+  --brand: #10b981;        /* emerald-500/600 vibe */
+  --romans: #ef4444;
+  --teutons:#78716c;
+  --gauls:  #059669;
+
+  /* text */
+  --text: #0f172a;         /* slate-900 */
+  --muted:#64748b;         /* slate-500 */
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    linear-gradient(180deg,
+    rgb(var(--bg-from)) 0%,
+    rgb(var(--bg-via)) 35%,
+    rgb(var(--bg-to)) 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+}
+
+/* focus style for a11y */
+a,button,input,select,textarea{outline:0}
+a:focus,button:focus,input:focus,select:focus,textarea:focus{
+  box-shadow: 0 0 0 3px rgba(16,185,129,.35);
+  border-radius:.75rem;
+}
+
+/* ====== Generic layout helpers (work with your existing markup) ====== */
+.container-like { max-width: 1080px; margin: 0 auto; padding: 24px; }
+.card{
+  background: rgba(var(--card), .9);
+  border: 1px solid rgba(var(--ring), .06);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(2,6,23,.08);
+  backdrop-filter: blur(6px);
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.55rem 1rem; border-radius:12px; font-weight:600; font-size:.9rem;
+  transition:.2s ease;
+}
+.btn-primary{ background:var(--brand); color:#fff; }
+.btn-primary:hover{ filter:brightness(.95); }
+.btn-secondary{ background:#eef2f7; color:#0f172a; }
+.btn-secondary:hover{ filter:brightness(.97); }
+.btn-danger{ background:transparent; color:#b91c1c; }
+.btn-danger:hover{ background:#fee2e2; }
+
+.input, .select{
+  width:100%; padding:.55rem .8rem; border-radius:12px; border:1px solid #d1d5db;
+  background:#fff; font-size:.95rem;
+}
+input[type="number"]{ text-align:right; }
+
+/* Tables (zebra + hover) */
+.table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+.table thead th{ text-align:left; color:var(--muted); padding:.5rem; font-weight:600; }
+.table tbody td{ padding:.5rem; border-top:1px solid #e5e7eb; }
+.table tbody tr:nth-child(even){ background: rgba(255,255,255,.65); }
+.table tbody tr:hover{ background:#ecfdf5; }
+
+/* Badges (tribes) */
+.badge{ display:inline-flex; align-items:center; gap:.35rem; padding:.15rem .5rem; border-radius:999px; border:1px solid transparent; font-size:.75rem; font-weight:600; }
+.badge.ROMANS { color:var(--romans); border-color:#fecaca; background:#fef2f2; }
+.badge.TEUTONS{ color:var(--teutons); border-color:#e7e5e4; background:#f5f5f4; }
+.badge.GAULS  { color:var(--gauls);   border-color:#bbf7d0; background:#f0fdf4; }
+.badge.NO_TRIBE { color:#dc2626; border-color:#fecaca; background:#fef2f2; }
+
+/* Stat tiles */
+.stat{ border:1px solid #e5e7eb; border-radius:16px; padding:14px 16px; background:rgba(255,255,255,.9); }
+.stat .label{ font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.stat .value{ font-size:1.4rem; font-weight:700; }
+
+/* ====== Page-specific sections driven by a class on <main> ====== */
+
+/* Home / Landing */
+.page-home .hero{ display:grid; grid-template-columns: 1.2fr 1fr; gap:20px; }
+@media (max-width: 860px){ .page-home .hero{ grid-template-columns: 1fr; } }
+.page-home .tribes{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px; text-align:center; }
+
+/* Login (player & admin share look) */
+.page-login .card form{ display:grid; gap:12px; margin-top:12px; }
+.page-login .form-row label{ display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px; }
+
+/* Player dashboard */
+.page-player .topbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.page-player .identity{ display:flex; align-items:center; gap:12px; }
+
+/* Troop table layout */
+.troops-wrap{ overflow:auto; }
+.troops-wrap .input{ width:90px; }
+
+/* Admin dashboard */
+.page-admin .stats{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:14px; }
+@media (max-width: 880px){ .page-admin .stats{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.page-admin .section-head{ display:flex; align-items:center; justify-content:space-between; }
+
+/* Admin players management */
+.page-admin-players .toolbar{ display:flex; flex-wrap:wrap; gap:8px; }
+.page-admin-players .player-card{ margin-bottom:14px; }
+.page-admin-players .units{ overflow:auto; }
+.page-admin-players .units .input{ width:90px; }
+
+/* Remove spin buttons from number inputs */
+/* Chrome, Safari, Edge (Chromium) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}

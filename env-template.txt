@@ -1,0 +1,22 @@
+# Environment Variables Template for Production
+# Copy this to .env and fill in your values
+
+# Admin Credentials (REQUIRED for production)
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=change-me
+
+# JWT Secret (REQUIRED for production)
+JWT_SECRET=example-not-a-secret
+
+# Database URL (PostgreSQL recommended for production)
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=require
+
+# Node Environment
+NODE_ENV=production
+
+# Travian Configuration
+WORLD_SIZE=801
+DEFAULT_RULESET=KINGDOMS
+DEFAULT_SERVER_SPEED=1
+
+

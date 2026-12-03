@@ -1,0 +1,16 @@
+# deps & builds
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+
+# env & local data
+.env*
+!.env.example
+prisma/*.db
+*.sqlite
+
+# misc
+.DS_Store

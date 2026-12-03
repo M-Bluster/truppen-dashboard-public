@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Tribe {
+  ROMANS
+  TEUTONS
+  GAULS
+}
+
+enum OperationType {
+  ATTACK
+  DEFEND
+}
+
+model Player {
+  id          String   @id @default(cuid())
+  name        String
+  nameLower   String   @unique
+  tribe       Tribe?
+  keyHash     String
+  // DEPRECATE: troops (move into Village.troops)
+  troops      Json?    @default("{}") // legacy; to be removed after migration
+  troopLevels Json     @default("{}") // keep as-is (can be per-player for now)
+  totalTroops Int      @default(0)    // keep: keep updated via villages sum
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  villages    Village[]
+
+  @@index([tribe])
+}
+
+model Village {
+  id        String   @id @default(cuid())
+  playerId  String
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  name      String   @default("Main")
+  x         Int
+  y         Int
+  troops    Json     @default("{}") // same shape as old Player.troops
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignments OperationAssignment[]
+
+  @@unique([playerId, x, y])
+  @@index([playerId])
+}
+
+model Target {
+  id        String   @id @default(cuid())
+  name      String
+  x         Int
+  y         Int
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rows OperationRow[]
+
+  @@unique([x, y, name])
+  @@index([x, y])
+}
+
+model Operation {
+  id        String         @id @default(cuid())
+  type      OperationType
+  name      String
+  arriveAt  DateTime
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  assignments OperationAssignment[]
+}
+
+model OperationAssignment {
+  id         String     @id @default(cuid())
+  operationId String
+  operation   Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+
+  attackerVillageId String
+  attackerVillage   Village @relation(fields: [attackerVillageId], references: [id])
+
+  rows OperationRow[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OperationRow {
+  id        String   @id @default(cuid())
+  assignmentId String
+  assignment   OperationAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  targetId  String
+  target    Target @relation(fields: [targetId], references: [id])
+
+  // user-editable fields in the table
+  unitSpeedFph Float   @default(6)   // fields/hour
+  tsLevel      Int     @default(0)   // tournament square level
+  serverSpeed  Float   @default(1)   // x1, x2, x3, etc.
+  ruleset      String  @default("KINGDOMS") // KINGDOMS or LEGENDS
+
+  note         String?
+
+  // auto/derived fields (update on change):
+  distance     Float   @default(0)
+  flightMs     Int     @default(0)
+  sendAt       DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([assignmentId])
+}
+
