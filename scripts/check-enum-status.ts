@@ -1,7 +1,7 @@
 // scripts/check-enum-status.ts
-import { PrismaClient } from '@prisma/client'
+import 'dotenv/config'
+import { db } from '../src/lib/db'
 
-const db = new PrismaClient()
 
 async function checkEnumStatus() {
   try {

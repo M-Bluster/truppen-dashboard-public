@@ -3,7 +3,7 @@ command = "npm run build:netlify"
 publish = ".next"
 
 [build.environment]
-NODE_VERSION = "20"
+NODE_VERSION = "22"
 SECRETS_SCAN_OMIT_KEYS = "ADMIN_USERNAME,ADMIN_PASSWORD,JWT_SECRET,DATABASE_URL"
 WORLD_SIZE = "801"
 DEFAULT_RULESET = "KINGDOMS"

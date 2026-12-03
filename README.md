@@ -4,7 +4,7 @@ An independent, unofficial portfolio dashboard for Travian Kingdoms. It is not a
 
 ## Run locally
 
-Use Node.js 20, npm, and an empty local PostgreSQL database.
+Use Node.js 22.12 or later, npm, and an empty local PostgreSQL database.
 
 1. Copy `env-template.txt` to `.env`. Set `DATABASE_URL` to your local database, choose local admin credentials, and generate a random `JWT_SECRET`. Keep the file out of Git.
 2. Run `npm ci --ignore-scripts`, then `npx prisma generate`.

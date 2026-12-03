@@ -1,8 +1,8 @@
 // scripts/migrate-to-villages.ts
-import { PrismaClient } from '@prisma/client'
+import 'dotenv/config'
+import { db } from '../src/lib/db'
 import { recalcPlayerTotalTroops } from '@/lib/players'
 
-const db = new PrismaClient()
 
 async function run() {
   try {
